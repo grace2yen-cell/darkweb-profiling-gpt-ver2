@@ -1,0 +1,59 @@
+======================================================================
+2단계: 전처리 (성향 분석용 데이터셋 구축)
+======================================================================
+실행 시간: 2025-12-09 09:12:56
+
+> 설정
+--------------------------------------------------
+[입력 파일]
+- ../data/raw/darknet_authorship_verification_train_nodupe_anon.jsonl O
+- ../data/raw/darknet_authorship_verification_val_nodupe_anon.jsonl O
+- ../data/raw/darknet_authorship_verification_test_nodupe_anon.jsonl O
+[출력 디렉토리] results
+[출력 파일]
+- 문서 CSV: results\profiling_docs.csv
+- Author CSV: results\profiling_bucket_authors.csv
+- 로그: results\02_preprocess_result.txt
+[최소 문서 수] 10
+
+1. 데이터 로드
+--------------------------------------------------
+  ../data/raw/darknet_authorship_verification_train_nodupe_anon.jsonl: 614,656 pairs (split: train)
+  ../data/raw/darknet_authorship_verification_val_nodupe_anon.jsonl: 34,300 pairs (split: val)
+  ../data/raw/darknet_authorship_verification_test_nodupe_anon.jsonl: 32,255 pairs (split: test)
+총 로드: 681,211 pairs
+
+2. Union-Find 구성
+--------------------------------------------------
+고유 author_id: 30,206
+Union 연산: 330,846
+결과 bucket 수: 30,206
+
+3. 문서 수집 (중복 제거)
+--------------------------------------------------
+총 문서 (중복 포함): 1,362,422
+고유 문서: 360,248
+bucket 수: 30,174
+
+4. 문서 10개 이상 bucket 필터링
+--------------------------------------------------
+필터 전 bucket: 30,174
+필터 후 bucket: 6,449
+필터 후 문서: 299,170
+
+5. CSV 저장
+--------------------------------------------------
+results\profiling_docs.csv
+→ 299,170 rows
+results\profiling_bucket_authors.csv
+→ 6,449 buckets
+
+======================================================================
+6. 전처리 완료
+======================================================================
+[출력 파일]
+- results\profiling_docs.csv (299,170 문서)
+- results\profiling_bucket_authors.csv (6,449 buckets)
+[다음 단계]
+python 03_label_docs.py
+======================================================================
