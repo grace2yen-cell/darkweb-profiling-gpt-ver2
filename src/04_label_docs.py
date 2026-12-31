@@ -15,6 +15,7 @@ from datetime import datetime
 from typing import Dict, List, Optional
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from collections import defaultdict
+from common import mask_identifiers
 
 try:
     from openai import OpenAI
@@ -185,6 +186,7 @@ class Logger:
 def classify_text(client, text: str, model: str, delay: float) -> Dict:
     """단일 텍스트 분류 (3차원) + 딜레이"""
     try:
+        text = mask_identifiers(text)
         if len(text) > 2000:
             text = text[:2000] + "..."
 
